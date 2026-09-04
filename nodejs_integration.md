@@ -118,5 +118,5 @@ app.listen(3000);
 
 ## Next Steps
 
-* See [Full Configuration Options](full_options.md) to discover all options you can tune.
-* See [Client Side Integration](client_side.md) to enable proactive browser challenges and behavioral trackers.
+* See [Full Configuration Options](full_options) to discover all options you can tune.
+* See [Client Side Integration](client_side) to enable proactive browser challenges and behavioral trackers.
