@@ -106,6 +106,21 @@ Using the third-party module `mod_ssl_ja3`, you can add the JA3 header in your V
  ```
  
 ---
+ ## Why can't PHP calculate TLS fingerprints natively?
+ 
+ Unlike Node.js, which often acts as a direct web server terminating TLS connections itself and exposing socket metadata (like `socket.clientHello`), standard PHP (PHP-FPM, Apache `mod_php`) runs behind a web server or a reverse proxy.
+ 
+ 1. **TLS Termination**: Your web server (Nginx, Apache) or CDN (Cloudflare) terminates the TLS connection. It performs the cryptographic handshake and decrypts the traffic.
+ 2. **FastCGI / SAPI Abstraction**: The web server forwards a clean, plain-text HTTP request to PHP. By the time PHP gets the request, the raw **TLS Client Hello** packet (which contains the cipher suites and extensions order needed to compute JA3/JA4) has already been processed and discarded.
+ 
+ ### Alternatives to compiling server modules:
+ If you cannot install custom modules like `ngx_http_ssl_ja3_module` on your server, you can use one of the following approaches:
+ 
+ * **Cloudflare**: Cloudflare automatically calculates the JA3 signature and forwards it in the `CF-JA3-Sig` header. You can map this header to `X-JA3-Hash` in your configuration.
+ * **AWS Cloudfront**: Cloudfront can be configured to forward TLS client handshakes headers.
+ * **PHP Application Servers (Swoole / ReactPHP / Workerman)**: If you bypass Nginx/FPM entirely and run a persistent PHP process that handles socket connections and TLS termination directly, you can theoretically parse the stream bytes during the connection boot phase.
+ 
+ ---
 
 ## Exposing Prometheus Metrics
 
