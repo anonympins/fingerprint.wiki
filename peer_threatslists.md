@@ -80,11 +80,7 @@ Example setup with community peers:
 
 ```javascript
 federatedPeers: [
-    'https://primals.net/',
-    'https://web.primals.net/',
-    'https://ici.primals.net/',
-    'https://data.primals.net/',
-    'https://games.primals.net/'
+    'https://primals.net/'
 ]
 ```
 
