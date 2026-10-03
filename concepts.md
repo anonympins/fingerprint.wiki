@@ -18,7 +18,7 @@ Each detected anomaly generates a partial score (from 0 to 100). The final score
 
 ---
 
-## The 24 Suspicion Vectors Explained
+## The 25 Suspicion Vectors Explained
 
 ### 1. History Score (`historyScore`)
 * **Role**: Detect IP rotation (rotating residential proxies, botnets).
